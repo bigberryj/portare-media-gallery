@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Portare Media Gallery
  * Description: Custom image and video galleries built from the Media Library or uploads and placed anywhere with a shortcode, matching the Portare gallery look and viewport-fit scaling.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * License: MIT
  * Text Domain: portare-media-gallery
  */
 defined('ABSPATH') || exit;
-define('PMG_VERSION', '1.0.0');
+define('PMG_VERSION', '1.0.1');
 define('PMG_PLUGIN_FILE', __FILE__);
 define('PMG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('PMG_OPTION_KEY', 'pmg_settings');

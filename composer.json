@@ -1,6 +1,6 @@
 {
   "name": "portare-media-gallery",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Standalone WordPress photo and video gallery plugin with the Portare gallery look and viewport-fit scaling.",
   "license": "MIT",

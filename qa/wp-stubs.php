@@ -1,7 +1,7 @@
 <?php
 /* Minimal WordPress doubles for standalone tests. Not a WordPress implementation. */
 if (!defined('ABSPATH')) { define('ABSPATH', __DIR__ . '/'); }
-if (!defined('PMG_VERSION')) { define('PMG_VERSION', '1.0.0'); }
+if (!defined('PMG_VERSION')) { define('PMG_VERSION', '1.0.1'); }
 if (!defined('PMG_PLUGIN_FILE')) { define('PMG_PLUGIN_FILE', dirname(__DIR__) . '/portare-media-gallery.php'); }
 if (!defined('PMG_PLUGIN_DIR')) { define('PMG_PLUGIN_DIR', dirname(__DIR__) . '/'); }
 if (!defined('PMG_OPTION_KEY')) { define('PMG_OPTION_KEY', 'pmg_settings'); }

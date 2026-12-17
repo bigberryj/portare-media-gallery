@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Reserve stacked Blocksy phone header rows (logo row + menu row) when measuring the overlay header; previous max-row measurement under-reserved by the menu row height on phones.
+- Add automatic top clearance when a shortcode-hosted gallery would otherwise sit at the top of a plain page under an overlay header; pages whose content already clears the header are untouched, and clearance is removed if the page layout changes.
+- Browser tests: overlay-header clearance round-trip added to the Chromium harness.
+
 ## 1.0.0 — 2026-12-17
 
 Initial release.

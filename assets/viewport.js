@@ -19,22 +19,48 @@
   let frame = 0;
 
   /**
-   * Height of the header that overlays the content.
-   * Blocksy keeps a sticky bar plus, on phones, a transparent row that still
-   * overlays the content until scrolled past. Take the tallest visible row.
+   * Height of the header that overlays the content, measured from the header
+   * rows' static layout bands so stacked rows (Blocksy phone logo row + menu
+   * row) are counted once each and sticky transforms do not change the value.
    */
   function stickyHeaderHeight() {
-    let height = 0;
-    document.querySelectorAll(
-      '.ct-sticky-container > [data-sticky], header.ct-header [data-device] [data-row]'
-    ).forEach(el => {
+    const selector = '.ct-sticky-container > [data-sticky], header.ct-header [data-device] [data-row]';
+    const bands = [];
+    const layoutTop = el => {
+      let top = 0;
+      let node = el;
+      while (node && node !== document.body && node !== document.documentElement) {
+        top += node.offsetTop || 0;
+        node = node.offsetParent;
+      }
+      return top;
+    };
+    document.querySelectorAll(selector).forEach(el => {
       const rect = el.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') return;
-      height = Math.max(height, rect.height);
+      const top = (!el.offsetParent && style.position === 'fixed') ? rect.top + window.scrollY : layoutTop(el);
+      bands.push([top, top + rect.height]);
     });
-    return Math.ceil(height);
+    if (!bands.length) return 0;
+    bands.sort((a, b) => a[0] - b[0]);
+    let total = 0;
+    let start = bands[0][0];
+    let end = bands[0][1];
+    for (let i = 1; i < bands.length; i++) {
+      const top = bands[i][0];
+      const bottom = bands[i][1];
+      if (top > end + 1) {
+        total += end - start;
+        start = top;
+        end = bottom;
+      } else {
+        end = Math.max(end, bottom);
+      }
+    }
+    total += end - start;
+    return Math.ceil(total);
   }
 
   function fragmentTarget() {
