@@ -1,0 +1,29 @@
+#pmg_gallery_items .pmg-panel{padding:16px}
+#pmg_gallery_items .pmg-shortcode-box{padding:16px;border:1px solid #c3c4c7;background:#fff;margin-bottom:16px}
+#pmg_gallery_items .pmg-shortcode-box label{display:block;margin:0 0 8px;font-weight:600}
+#pmg_gallery_items .pmg-shortcode-controls{display:flex;gap:8px;flex-wrap:wrap}
+#pmg_gallery_items #pmg_shortcode{flex:1 1 320px;width:100%;min-width:0}
+#pmg_gallery_items .pmg-shortcode-box p{margin:10px 0 0;font-size:13px}
+#pmg_gallery_items .pmg-copy-status{font-weight:600}
+#pmg_gallery_items .pmg-config-box{padding:16px;border:1px solid #c3c4c7;background:#fff;margin-bottom:16px}
+#pmg_gallery_items .pmg-config-box h3{margin:0 0 12px}
+#pmg_gallery_items .pmg-field{display:flex;align-items:center;gap:10px;margin:8px 0}
+#pmg_gallery_items .pmg-field label{min-width:260px}
+#pmg_gallery_items .pmg-field input[type=number]{width:90px}
+#pmg_gallery_items .pmg-admin-gallery{padding:16px;border:1px solid #c3c4c7;background:#fff}
+#pmg_gallery_items .pmg-admin-status{min-height:1.5em;font-weight:600}
+#pmg_gallery_items .pmg-admin-rows{margin:16px 0;list-style:none;padding:0}
+#pmg_gallery_items .pmg-admin-row{padding:14px;border:1px solid #c3c4c7;background:#fff;margin:12px 0}
+#pmg_gallery_items .pmg-row-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+#pmg_gallery_items .pmg-drag{cursor:move;font-size:24px;padding:8px;line-height:1}
+#pmg_gallery_items .pmg-preview{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:#f0f0f1;overflow:hidden}
+#pmg_gallery_items .pmg-preview img{width:64px;height:64px;object-fit:cover;display:block}
+#pmg_gallery_items .pmg-preview-video{font-size:24px;color:#50575e}
+#pmg_gallery_items .pmg-media-label{font-weight:600}
+#pmg_gallery_items .pmg-admin-row label{display:block;margin:0 0 6px;font-weight:600}
+#pmg_gallery_items .pmg-caption{width:100%;max-width:720px}
+#pmg_gallery_items .pmg-fields{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:12px}
+#pmg_gallery_items .pmg-framing{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:400}
+#pmg_gallery_items .pmg-framing input{width:70px}
+#pmg_gallery_items .pmg-framing select{max-width:180px}
+#pmg_gallery_items .ui-sortable-placeholder{height:180px;background:#f0f6fc;border:1px dashed #2271b1;visibility:visible!important}
