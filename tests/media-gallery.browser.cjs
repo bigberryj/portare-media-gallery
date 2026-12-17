@@ -275,6 +275,32 @@ const server = http.createServer((req, res) => {
       await context.close();
     }
 
+    /* Overlay-header clearance: a gallery at document top gains top clearance, then loses it when the page layout clears the header */
+    {
+      const { context, page, pageErrors } = await openPage({ width: 1440, height: 900 });
+      await page.evaluate(() => {
+        document.getElementById('main').style.paddingTop = '0px';
+        window.dispatchEvent(new Event('resize'));
+      });
+      await page.waitForFunction(() => {
+        const rootEl = document.querySelector('.pmg[data-pmg]');
+        const head = document.querySelector('.ct-sticky-container > [data-sticky]').getBoundingClientRect();
+        const stage = rootEl.querySelector('.pmg-stage').getBoundingClientRect();
+        return rootEl.style.getPropertyValue('--pmg-header-clearance').trim() !== '' && stage.top >= head.bottom + 19;
+      }, { timeout: 10000 });
+      const cleared = await geometry(page);
+      assert.ok(cleared.stageTop >= cleared.headerBottom + 19, 'stage clears overlay header');
+      assert.ok(cleared.stripBottom <= cleared.viewportHeight, 'filmstrip still fits after clearance');
+      await page.evaluate(() => {
+        document.getElementById('main').style.paddingTop = '';
+        window.dispatchEvent(new Event('resize'));
+      });
+      await page.waitForFunction(() => !document.querySelector('.pmg[data-pmg]').style.getPropertyValue('--pmg-header-clearance').trim(), { timeout: 10000 });
+      assert.equal(pageErrors.length, 0, `clearance page errors: ${pageErrors.join('; ')}`);
+      console.log('PASS overlay header clearance applied and removed on layout round-trip');
+      await context.close();
+    }
+
     console.log('ALL BROWSER CHECKS PASSED');
   } catch (error) {
     failures.push(error);

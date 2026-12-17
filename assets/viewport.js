@@ -151,6 +151,21 @@
       const strip = root.querySelector('.pmg-thumbnail-nav');
       if (!stage || !strip) return;
 
+      // If an overlay header covers the top of a shortcode-hosted gallery
+      // (for example a plain page whose content starts at y=0 under a
+      // transparent Blocksy header), give this gallery enough top clearance
+      // to start below the header. Never touch pages without an overlay
+      // header or galleries already below it.
+      const applied = parseFloat(root.style.getPropertyValue('--pmg-header-clearance')) || 0;
+      const naturalRootTop = root.getBoundingClientRect().top + window.scrollY - applied;
+      const clearance = reserve > 0 && naturalRootTop < reserve + GAP
+        ? Math.ceil(reserve + GAP - naturalRootTop) : 0;
+      if (clearance > 0) {
+        if (Math.abs(clearance - applied) > 1) root.style.setProperty('--pmg-header-clearance', `${clearance}px`);
+      } else if (applied > 0) {
+        root.style.removeProperty('--pmg-header-clearance');
+      }
+
       const stageTop = stage.getBoundingClientRect().top + window.scrollY;
       const reference = linked === root && target ? target : root;
       const referenceTop = reference.getBoundingClientRect().top + window.scrollY;

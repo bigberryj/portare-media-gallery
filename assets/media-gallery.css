@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  margin: 0;
+  margin: var(--pmg-header-clearance, 0px) 0 0;
   padding: 0;
   color: var(--pmg-caption-color, #ffffff);
   font-family: var(--pmg-font, inherit);
